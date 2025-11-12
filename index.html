@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Reward System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="auth">
+      <h1>Eco Reward System</h1>
+      <div id="register-form">
+        <h2>Register</h2>
+        <input type="text" id="reg-name" placeholder="Full Name">
+        <input type="email" id="reg-email" placeholder="Email">
+        <input type="password" id="reg-password" placeholder="Password">
+        <input type="text" id="reg-card" placeholder="Card ID">
+        <button onclick="register()">Register</button>
+        <p>Already have an account? <a href="#" onclick="toggleAuth(true)">Login</a></p>
+      </div>
+      <div id="login-form" style="display:none;">
+        <h2>Login</h2>
+        <input type="email" id="login-email" placeholder="Email">
+        <input type="password" id="login-password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p>Don't have an account? <a href="#" onclick="toggleAuth(false)">Register</a></p>
+      </div>
+    </div>
+    <div id="dashboard" style="display:none;">
+      <h2>Welcome, <span id="user-name"></span>!</h2>
+      <button onclick="logout()">Logout</button>
+      <h3>Submit Plastic Waste</h3>
+      <select id="waste-type">
+        <option value="PET">PET</option>
+        <option value="HDPE">HDPE</option>
+        <option value="LDPE">LDPE</option>
+        <option value="PP">PP</option>
+      </select>
+      <input type="number" id="waste-weight" placeholder="Weight (kg)">
+      <button onclick="submitWaste()">Submit</button>
+      <h3>Your Contributions</h3>
+      <p>Total Points: <span id="points">0</span></p>
+      <p>Total Plastic Collected: <span id="plastic">0</span> kg</p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
